@@ -1,0 +1,283 @@
+﻿<Window x:Class="WpfHttpMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfHttpMonitor"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="820" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2FBFA">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBg" Color="#F2FBFA"/>
+        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Primary" Color="#14B8A6"/>
+        <SolidColorBrush x:Key="PrimaryDark" Color="#0F766E"/>
+        <SolidColorBrush x:Key="Accent" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#CFEDEA"/>
+        <SolidColorBrush x:Key="TextMain" Color="#1F2937"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#6B7280"/>
+        <SolidColorBrush x:Key="SuccessText" Color="#0F766E"/>
+
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource WindowBg}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Background" Value="{StaticResource CardBg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource Primary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryDark}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource PrimaryDark}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#99E6DE"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#99E6DE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F0FDFA"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="280"/>
+            <RowDefinition Height="220"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Порт:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="PortTextBox" Grid.Column="1" Text="5000" Margin="0,0,15,0"/>
+            <Button x:Name="StartServerButton" Grid.Column="2" Content="Запустить сервер" Width="140" Click="StartServerButton_Click" Margin="0,0,8,0"/>
+            <Button x:Name="StopServerButton" Grid.Column="3" Content="Остановить сервер" Width="140" Click="StopServerButton_Click" IsEnabled="False" Margin="0,0,15,0"/>
+            <TextBlock Grid.Column="4" Text="Статус:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock x:Name="ServerStatusTextBlock" Grid.Column="5" Text="Сервер не запущен" VerticalAlignment="Center" FontWeight="Bold" Foreground="#0f766e"/>
+        </Grid>
+        <GroupBox Header="Сервер и клиент" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Клиент -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="URL:" Margin="0,0,0,5"/>
+                    <TextBox x:Name="UrlTextBox" Text="https://jsonplaceholder.typicode.com/posts" Margin="0,0,0,10"/>
+
+                    <WrapPanel Margin="0,0,0,10">
+                        <TextBlock Text="Метод:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="MethodComboBox" Width="100" SelectedIndex="0" Margin="0,0,12,0">
+                            <ComboBoxItem Content="GET"/>
+                            <ComboBoxItem Content="POST"/>
+                        </ComboBox>
+
+                        <Button x:Name="SendRequestButton" Content="Отправить запрос" Width="150" Click="SendRequestButton_Click"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="Тело запроса (JSON):" Margin="0,0,0,5"/>
+                    <TextBox x:Name="RequestBodyTextBox"
+                             Height="95"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             TextWrapping="Wrap"
+                             Text="{}{&quot;message&quot;:&quot;Привет от клиента&quot;}"/>
+                </StackPanel>
+
+                <!-- Ответ -->
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Ответ сервера / API:" Margin="0,0,0,5"/>
+                    <TextBox x:Name="ResponseTextBox"
+                             Height="150"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Статистика -->
+        <GroupBox Header="Статистика и график нагрузки" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Общая статистика" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <TextBlock Text="Всего запросов: " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="TotalRequestsTextBlock" Text="0"/>
+                    </WrapPanel>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <TextBlock Text="GET запросов: " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="GetRequestsTextBlock" Text="0"/>
+                    </WrapPanel>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <TextBlock Text="POST запросов: " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="PostRequestsTextBlock" Text="0"/>
+                    </WrapPanel>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <TextBlock Text="Среднее время (мс): " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="AverageTimeTextBlock" Text="0"/>
+                    </WrapPanel>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <TextBlock Text="Время работы: " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="UptimeTextBlock" Text="00:00:00"/>
+                    </WrapPanel>
+
+                    <WrapPanel Margin="0,10,0,0">
+                        <TextBlock Text="Сообщений POST принято: " FontWeight="Bold" Width="170"/>
+                        <TextBlock x:Name="StoredMessagesTextBlock" Text="0"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <Border Grid.Column="2" BorderBrush="#b7e4df" BorderThickness="1" Padding="8">
+                    <Grid>
+                        <TextBlock Text="Нагрузка по минутам" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                        <Canvas x:Name="ChartCanvas" Margin="0,25,0,0" Background="White"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </GroupBox>
+
+        <!-- Логи -->
+        <Grid Grid.Row="3" Grid.ColumnSpan="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="160"/>
+            </Grid.RowDefinitions>
+
+            <WrapPanel Margin="0,0,0,8">
+                <TextBlock Text="Фильтр по методу:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="MethodFilterComboBox" Width="120" SelectionChanged="FilterChanged">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="GET"/>
+                    <ComboBoxItem Content="POST"/>
+                </ComboBox>
+
+                <TextBlock Text="Фильтр по статусу:" VerticalAlignment="Center" Margin="20,0,8,0"/>
+                <ComboBox x:Name="StatusFilterComboBox" Width="120" SelectionChanged="FilterChanged">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="2xx"/>
+                    <ComboBoxItem Content="4xx"/>
+                    <ComboBoxItem Content="5xx"/>
+                </ComboBox>
+            </WrapPanel>
+
+            <DataGrid x:Name="LogsDataGrid"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      Margin="0,0,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Время" Binding="{Binding TimeText}" Width="140"/>
+                    <DataGridTextColumn Header="Направление" Binding="{Binding Direction}" Width="90"/>
+                    <DataGridTextColumn Header="Метод" Binding="{Binding Method}" Width="80"/>
+                    <DataGridTextColumn Header="URL" Binding="{Binding Url}" Width="*"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusCode}" Width="80"/>
+                    <DataGridTextColumn Header="Время (мс)" Binding="{Binding DurationMs}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <GroupBox Grid.Row="2" Header="Текстовый лог">
+                <TextBox x:Name="LogsTextBox"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         TextWrapping="Wrap"/>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
